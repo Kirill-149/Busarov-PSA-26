@@ -1,0 +1,135 @@
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width:240px;
+  flex-shrink: 0;
+  background: white;
+}
+
+.header {
+  height: 123px;
+  background-color: none;
+}
+
+.logo-btn {
+  margin-left: 10px;
+  margin-top: 11px;
+  height: 42px;
+  width: 208px;
+  border: none;
+  background:none;
+  text-align: left;
+  padding-left: 34px;
+  font-size:x-large;
+  font-weight: 800;
+}
+
+.search-btn {
+  margin-left: 10px;
+  margin-top: 17px;
+  height: 40px;
+  width: 208px;
+  border: none;
+  border-radius: 45px;
+  background-color: #f2f2f2;
+  padding-left: 26px;
+  text-align: left;
+  font-size: 14px;
+  color:rgb(173, 159, 173);
+}
+
+.side-btn {
+  margin-left: 11px;
+  margin-bottom: 4px;
+  height: 40px;
+  width: 208px;
+  padding-left: 45px;
+  border: none;
+  border-radius: 5px;
+  background-color: unset;
+  font-size:medium;
+  font-family: Arial, Tahoma, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+}
+
+.side-btn:hover {
+  background-color: #f2f2f2;
+}
+
+.side-btn:active {
+  color:rgb(254, 44, 85);
+}
+
+.calc-window {
+  margin-left: 400px;
+  margin-top: 100px;
+  width: 230px;
+  height: 380px;
+  border-radius: 15px;
+  background: white;
+}
+
+/* опишем базовый стиль кнопки калькулятора */
+.my-btn {
+  margin-right: 5px;           /* задаем отступ от кнопки справа */
+  margin-top: 5px;             /* задаем отступ от кнопки сверху*/
+  width: 50px;                 /* задаем ширину кнопки */
+  height: 50px;                /* задаем высоту кнопки */
+  border-radius: 50%;          /* округляем кнопку */
+  border: none;                /* отключаем обводку */
+  background: rgb(248, 229, 229);         /* задаем серый цвет кнопки */
+  color: black;                /* задаем белый цвет текста внутри кнопки */
+  font-size: 1.5rem;           /* увеличим размер шрифта */
+  font-family: Arial, Helvetica, sans-serif; /* сменим шрифт */
+  cursor: pointer;             /* при наведении на кнопку курсор будет изменен
+                                  со стрелки на 'указательный палец' */
+  user-select: none;           /* отключаем возможность выделить текст внутри кнопки */
+}
+
+/* hover - это состояние элемента, когда на него наведен курсор */
+.my-btn:hover {
+  background: darkgray; /* при наведение курсора на кнопку, она будет окрашена в серый */
+}
+
+/* active - это состояние активации элемента. В случае кнопки - нажатие на нее */
+.my-btn:active {
+  filter: brightness(130%); /* увеличим интенсивность цвета для эффекта вспышки */
+}
+
+/* селектор для кнопок первостепенных операций */
+.my-btn.primary {
+  margin-right: 0px;
+  background: #fe2c55; /* цвет кнопки оранжевый */
+  color: white;
+}
+
+/* селектор для кнопок второстепенных операций */
+.my-btn.secondary {
+  background: #f09f9f; /* цвет кнопки серый */
+}
+
+/* селектор для кнопки расчета выражения (=) */
+.my-btn.execute {
+  width: 110px;          /* сделаем кнопку шире других */
+  border-radius: 34px;   /* подкорректируем округлость */
+}
+
+/* селектор для поля вывода результата */
+.result {
+  width: 220px;
+  height: 50px;
+  border-radius: 15px;
+  margin-bottom: 15px;         /* отступ снизу */
+  padding-right: 10px;         /* выступ справа */
+  background: #fe2c55; /* цвет можно задавать и таким образом */
+  text-align: right;           /* примагнитим текст к правой стороне */
+  color: #ffffff;              /* цвет текста белый */
+  font-size: 1.5rem;
+  font-family: Arial, Helvetica, sans-serif;
+}
