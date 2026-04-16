@@ -66,6 +66,23 @@ window.onload = function(){
         selectedOperation = '/';
     }
 
+    document.getElementById("btn_op_percent").onclick = function() {
+        if (a === '') return;
+        selectedOperation = '%';
+    }
+
+    document.getElementById("btn_op_sign").onclick = function() {
+        if (!selectedOperation) {
+            if (a === '' || a == '0') return;
+            a = -a;
+            outputElement.innerHTML = a;
+        } else {
+            if (b === '' || b == '0') return;
+            b = -b;
+            outputElement.innerHTML = b;
+        }
+    }
+
     document.getElementById("btn_op_clear").onclick = function() {
         a = ''
         b = ''
@@ -89,7 +106,18 @@ window.onload = function(){
                 expressionResult = (+a) - (+b)
                 break;
             case '/':
+                if (b == '0') {
+                    expressionResult = 'Error';
+                    break;
+                }
                 expressionResult = (+a) / (+b)
+                break;
+            case '%':
+                if (b == '0') {
+                    expressionResult = 'Error';
+                    break;
+                }
+                expressionResult = (+a) % (+b)
                 break;
             default:
                 break;
