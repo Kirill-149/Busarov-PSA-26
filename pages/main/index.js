@@ -12,7 +12,9 @@ export class MainPage {
 
     getHTML() {
         return `
-            <div id="main-page" class="d-flex flex-wrap"></div>
+            <div id="main-page" class="d-flex flex-wrap">
+
+            </div>
         `;
     }
 

@@ -5,7 +5,7 @@ export class ProductCardComponent {
 
     getHTML(data) {
         return `
-            <div class="card" style="width: 300px;">
+            <div class="card" style="width: 200px; height: 300px; margin-left: 100px; background: pink">
                 <img class="card-img-top" src="${data.src}" alt="картинка">
                 <div class="card-body">
                     <h5 class="card-title">${data.title}</h5>

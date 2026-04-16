@@ -44,7 +44,7 @@ export class ProductPage {
         backButton.render(this.clickBack.bind(this))
 
         const data = this.getData()
-        const stock = new ProductCardComponent(this.pageRoot)
+        const stock = new ProductComponent(this.pageRoot)
         stock.render(data)
     }
 }
