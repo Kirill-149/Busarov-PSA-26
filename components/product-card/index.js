@@ -5,19 +5,27 @@ export class ProductCardComponent {
 
     getHTML(data) {
         return `
-            <div class="card" style="width: 300px;">
-                <img class="card-img-top" src="${data.src}" alt="картинка" style="height: 200px; object-fit: cover;">
-                <div class="card-body">
-                    <h5 class="card-title">${data.title}</h5>
-                    <p class="card-text">${data.text}</p>
-                    <button class="btn btn-primary" id="click-card-${data.id}" data-id="${data.id}">Смотреть</button>
-                </div>
+            <div class="product-card" data-id="${data.id}" style="
+                width: 220px;
+                height: 300px;
+                border-radius: 12px;
+                overflow: hidden;
+                cursor: pointer;
+                flex-shrink: 0;
+            ">
+                <img src="${data.src}" alt="картинка" style="
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+                ">
             </div>
         `;
     }
 
     addListeners(data, listener) {
-        document.getElementById(`click-card-${data.id}`).addEventListener("click", listener);
+        document.querySelector(`.product-card[data-id="${data.id}"]`)
+            .addEventListener("click", listener);
     }
 
     render(data, listener) {
