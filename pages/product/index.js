@@ -7,13 +7,15 @@ export class ProductPage {
         this.id = id;
     }
 
-    getData() {
-        return {
-            id: this.id,
-            src: "https://i.pinimg.com/originals/c9/ea/65/c9ea654eb3a7398b1f702c758c1c4206.jpg",
-            title: `Видео ${this.id}`,
-            text: "Подробное описание выбранного видео. Здесь может быть любая информация о ролике."
-        };
+    async getData() {
+        try {
+            const response = await fetch(`http://localhost:3000/stocks/${this.id}`);
+            if (!response.ok) throw new Error('Карточка не найдена');
+            return await response.json();
+        } catch (err) {
+            console.error('Ошибка загрузки карточки:', err);
+            return null;
+        }
     }
 
     get pageRoot() {
@@ -24,13 +26,19 @@ export class ProductPage {
         return `<div id="product-page" style="width:100%; height:100%;"></div>`;
     }
 
-    render() {
+    async render() {
         document.body.classList.add('show-product');
         this.parent.innerHTML = '';
         this.parent.insertAdjacentHTML('beforeend', this.getHTML());
 
+        const data = await this.getData();
+        if (!data) {
+            this.pageRoot.innerHTML = `<p style="color:white;padding:20px;">Ошибка загрузки</p>`;
+            return;
+        }
+
         const product = new ProductComponent(this.pageRoot);
-        product.render(this.getData());
+        product.render(data);
 
         document.getElementById('back-button').addEventListener('click', () => {
             this.clickBack();
