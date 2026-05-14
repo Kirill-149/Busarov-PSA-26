@@ -19,7 +19,7 @@ export class ProductComponent {
         `).join('');
 
         const comments = [
-            { name: 'milana.kamyshek_15', text: 'Хочу привет от всех городов России', date: '2024-11-18', likes: 39 },
+            { name: 'milana.kamyshek_15', text: 'Хочу передать привет из России', date: '2024-11-18', likes: 39 },
             { name: 'Хто я?', text: 'Ну надо делат как показано а не как хочешь', date: '2024-11-19', likes: 12 },
             { name: 'user_three', text: 'Очень классное видео, давай ещё!', date: '2024-11-20', likes: 7 },
         ];
@@ -51,7 +51,6 @@ export class ProductComponent {
                 width: 100%;
                 height: 100%;
             ">
-                <!-- ===== ЛЕВАЯ ЧАСТЬ: карусель ===== -->
                 <div style="
                     position: relative;
                     width: 50%;
@@ -59,7 +58,6 @@ export class ProductComponent {
                     background: #111;
                     overflow: hidden;
                 ">
-                    <!-- Кнопка выхода -->
                     <button id="back-button" style="
                         position: absolute;
                         top: 16px; left: 16px;
@@ -75,7 +73,6 @@ export class ProductComponent {
                         display: flex; align-items: center; justify-content: center;
                     ">✕</button>
 
-                    <!-- Слайды -->
                     <div id="carousel-track" style="
                         display: flex;
                         flex-direction: column;
@@ -85,7 +82,6 @@ export class ProductComponent {
                         ${imagesHTML}
                     </div>
 
-                    <!-- Кнопка вверх -->
                     <button id="carousel-up" style="
                         position: absolute;
                         right: 16px; top: calc(50% - 56px);
@@ -99,7 +95,6 @@ export class ProductComponent {
                         backdrop-filter: blur(4px);
                     ">∧</button>
 
-                    <!-- Кнопка вниз -->
                     <button id="carousel-down" style="
                         position: absolute;
                         right: 16px; top: calc(50% + 16px);
@@ -113,7 +108,6 @@ export class ProductComponent {
                         backdrop-filter: blur(4px);
                     ">∨</button>
 
-                    <!-- Индикаторы -->
                     <div id="carousel-dots" style="
                         position: absolute;
                         bottom: 16px; left: 50%;
@@ -131,7 +125,6 @@ export class ProductComponent {
                     </div>
                 </div>
 
-                <!-- ===== ПРАВАЯ ЧАСТЬ: инфо ===== -->
                 <div style="
                     width: 50%;
                     height: 100%;
@@ -142,7 +135,6 @@ export class ProductComponent {
                     box-sizing: border-box;
                     overflow: hidden;
                 ">
-                    <!-- Шапка: автор -->
                     <div style="padding: 24px 24px 16px; border-bottom: 1px solid #2a2a2a;">
                         <div style="display: flex; align-items: center; gap: 12px;">
                             <div style="
@@ -165,7 +157,6 @@ export class ProductComponent {
                             ">Подписаться</button>
                         </div>
 
-                        <!-- Описание -->
                         <div style="margin-top: 14px; color: #ccc; font-size: 14px; line-height: 1.5;">
                             ${data.text}
                         </div>
@@ -178,17 +169,14 @@ export class ProductComponent {
                         </div>
                     </div>
 
-                    <!-- Заголовок комментариев -->
                     <div style="padding: 14px 24px; border-bottom: 1px solid #2a2a2a;">
                         <span style="font-size: 15px; font-weight: bold;">Комментарии (11 600)</span>
                     </div>
 
-                    <!-- Список комментариев (скроллится) -->
                     <div style="flex: 1; overflow-y: auto; padding: 16px 24px;">
                         ${commentsHTML}
                     </div>
 
-                    <!-- Кнопка войти -->
                     <div style="padding: 16px 24px; border-top: 1px solid #2a2a2a;">
                         <button style="
                             width: 100%; padding: 14px;

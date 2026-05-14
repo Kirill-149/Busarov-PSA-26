@@ -19,8 +19,17 @@ export class MainPage {
     }
 
     getHTML() {
-        return `<div id="main-page" class="d-flex flex-wrap gap-3 justify-content-center p-3"></div>`;
-    }
+    return `
+        <div id="main-page" style="
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 20px;
+            align-items: flex-start;
+        "></div>
+    `;
+}
 
     clickCard(e) {
         const cardId = e.target.dataset.id;

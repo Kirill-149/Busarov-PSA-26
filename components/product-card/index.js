@@ -12,6 +12,7 @@ export class ProductCardComponent {
                 overflow: hidden;
                 cursor: pointer;
                 flex-shrink: 0;
+                flex-grow: 0;
             ">
                 <img src="${data.src}" alt="картинка" style="
                     width: 100%;
