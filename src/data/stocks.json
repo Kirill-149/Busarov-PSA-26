@@ -2,19 +2,13 @@
   {
     "id": 1,
     "src": "https://i.pinimg.com/originals/c9/ea/65/c9ea654eb3a7398b1f702c758c1c4206.jpg",
-    "title": "Видео 1",
-    "text": "Посмотри меня 1"
-  },
-  {
-    "id": 2,
-    "src": "https://i.pinimg.com/originals/c9/ea/65/c9ea654eb3a7398b1f702c758c1c4206.jpg",
-    "title": "Видео 2",
-    "text": "Посмотри меня 2"
+    "title": "Акция 1",
+    "text": "Такой акции вы еще не видели 1"
   },
   {
     "id": 3,
     "src": "https://i.pinimg.com/originals/c9/ea/65/c9ea654eb3a7398b1f702c758c1c4206.jpg",
-    "title": "Видео 3",
-    "text": "Посмотри меня 3"
+    "title": "Акция 3",
+    "text": "Такой акции вы еще не видели 3"
   }
 ]

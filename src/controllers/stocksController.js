@@ -42,10 +42,4 @@ const deleteStock = (req, res) => {
     res.status(204).send();
 };
 
-module.exports = {
-    getAllStocks,
-    getStockById,
-    createStock,
-    updateStock,
-    deleteStock
-};
+module.exports = { getAllStocks, getStockById, createStock, updateStock, deleteStock };
