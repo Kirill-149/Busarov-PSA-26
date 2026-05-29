@@ -1,0 +1,42 @@
+const fileService = require('./fileService');
+
+let dataFilePath;
+
+const init = (filePath) => { dataFilePath = filePath; };
+
+const findAll = (title, text) => {
+    let stocks = fileService.readData(dataFilePath);
+    if (title) stocks = stocks.filter(s => s.title.toLowerCase().includes(title.toLowerCase()));
+    if (text)  stocks = stocks.filter(s => s.text.toLowerCase().includes(text.toLowerCase()));
+    return stocks;
+};
+
+const findOne = (id) => fileService.readData(dataFilePath).find(s => s.id === id);
+
+const create = (stockData) => {
+    const stocks = fileService.readData(dataFilePath);
+    const newId = stocks.length > 0 ? Math.max(...stocks.map(s => s.id)) + 1 : 1;
+    const newStock = { id: newId, ...stockData };
+    stocks.push(newStock);
+    fileService.writeData(dataFilePath, stocks);
+    return newStock;
+};
+
+const update = (id, stockData) => {
+    const stocks = fileService.readData(dataFilePath);
+    const index = stocks.findIndex(s => s.id === id);
+    if (index === -1) return null;
+    stocks[index] = { ...stocks[index], ...stockData };
+    fileService.writeData(dataFilePath, stocks);
+    return stocks[index];
+};
+
+const remove = (id) => {
+    const stocks = fileService.readData(dataFilePath);
+    const filtered = stocks.filter(s => s.id !== id);
+    if (filtered.length === stocks.length) return false;
+    fileService.writeData(dataFilePath, filtered);
+    return true;
+};
+
+module.exports = { init, findAll, findOne, create, update, remove };
