@@ -10,14 +10,13 @@ export class MainPage {
         this.parent = parent;
     }
 
-    getData(title = '') {
-        ajax.get(stockUrls.getStocks(title), (data, status) => {
-            if (status === 200 && data) {
-                this.renderCards(data);
-            } else {
-                console.error('Ошибка загрузки:', status);
-            }
-        });
+    async getData(title = '') {
+        const { data, status } = await ajax.get(stockUrls.getStocks(title));
+        if (status === 200 && data) {
+            this.renderCards(data);
+        } else {
+            console.error('Ошибка загрузки:', status);
+        }
     }
 
     get pageRoot() { return document.getElementById('main-page'); }

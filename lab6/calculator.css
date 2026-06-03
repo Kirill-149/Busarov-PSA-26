@@ -114,8 +114,6 @@
   font-size: x-large;
   font-weight: 800;
   font-family: Georgia, 'Times New Roman', Times, serif;
-  position: relative;
-  z-index: 1;
 }
 
 body.show-product .top-bar {
@@ -125,15 +123,6 @@ body.show-product .top-bar {
 .calc-window > div > div {
     display: flex;
     flex-direction: row;
-}
-
-#three-canvas {
-  position: absolute;
-  top: 0;
-  left: 240px;
-  width: calc(100% - 240px);
-  height: 100%;
-  z-index: 0;
 }
 
 .calc-window {

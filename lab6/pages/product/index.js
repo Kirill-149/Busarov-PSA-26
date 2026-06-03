@@ -10,17 +10,18 @@ export class ProductPage {
         this.id = id;
     }
 
-    getData() {
-        ajax.get(stockUrls.getStockById(this.id), (data, status) => {
-            if (status === 200 && data) this.renderData(data);
-            else console.error('Ошибка загрузки:', status);
-        });
+    async getData() {
+        const { data, status } = await ajax.get(stockUrls.getStockById(this.id));
+        if (status === 200 && data) {
+            this.renderData(data);
+        } else {
+            console.error('Ошибка загрузки:', status);
+        }
     }
 
     renderData(data) {
         const product = new ProductComponent(this.pageRoot);
         product.render(data, this.clickEdit.bind(this), this.clickDelete.bind(this));
-
         document.getElementById('back-button').addEventListener('click', () => this.clickBack());
     }
 
@@ -30,11 +31,10 @@ export class ProductPage {
 
     clickEdit(data) { new FormPage(this.parent, data).render(); }
 
-    clickDelete() {
-        ajax.delete(stockUrls.removeStockById(this.id), (data, status) => {
-            if (status === 204) this.clickBack();
-            else alert('Ошибка удаления');
-        });
+    async clickDelete() {
+        const { status } = await ajax.delete(stockUrls.removeStockById(this.id));
+        if (status === 204) this.clickBack();
+        else alert('Ошибка удаления');
     }
 
     render() {

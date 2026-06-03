@@ -1,4 +1,6 @@
 import { MainPage } from "../main/index.js";
+import { ajax } from "../../modules/ajax.js";
+import { stockUrls } from "../../modules/stockUrls.js";
 
 export class FormPage {
     constructor(parent, data) {
@@ -41,9 +43,22 @@ export class FormPage {
                         <label style="color:#aaa;font-size:13px;">Описание</label>
                         <textarea id="form-text" placeholder="Описание" style="padding:10px 12px;border-radius:8px;border:1px solid #444;background:#1a1a1a;color:white;font-size:14px;outline:none;resize:vertical;min-height:80px;">${text}</textarea>
                     </div>
+
+                    <div id="form-error" style="color:#fe2c55;font-size:13px;display:none;"></div>
+
+                    <button id="form-submit" style="
+                        padding:12px;background:#fe2c55;color:white;border:none;
+                        border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;
+                    ">${this.isEdit ? 'Сохранить' : 'Создать'}</button>
                 </div>
             </div>
         `;
+    }
+
+    showError(msg) {
+        const el = document.getElementById('form-error');
+        el.textContent = msg;
+        el.style.display = 'block';
     }
 
     render() {
@@ -52,6 +67,26 @@ export class FormPage {
         this.parent.insertAdjacentHTML('beforeend', this.getHTML());
 
         document.getElementById('form-back').addEventListener('click', () => this.goBack());
+
+        document.getElementById('form-submit').addEventListener('click', async () => {
+            const src   = document.getElementById('form-src').value.trim();
+            const title = document.getElementById('form-title').value.trim();
+            const text  = document.getElementById('form-text').value.trim();
+
+            if (!src || !title || !text) { this.showError('Заполните все поля'); return; }
+
+            const body = { src, title, text };
+
+            if (this.isEdit) {
+                const { status } = await ajax.patch(stockUrls.updateStockById(this.data.id), body);
+                if (status === 200) this.goBack();
+                else this.showError('Ошибка сохранения');
+            } else {
+                const { status } = await ajax.post(stockUrls.createStock(), body);
+                if (status === 201) this.goBack();
+                else this.showError('Ошибка создания');
+            }
+        });
     }
 
     goBack() {
