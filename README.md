@@ -20,69 +20,93 @@
 
 ```
 PSA/
-├── src/                            # Папка с источниками
-│   ├── controllers/                # Контроллеры
-│       ├── stocksController.js     # Контроллеры
-│   ├── data/                       # Данные
-│       ├── stocks.json             # Стоковые данные
-│   ├── routes/                     # Страница продукта
-│       ├── stocks.js               # Страница продукта
-│   ├── services/                   # Сервисы
-│       ├── fileService.js          # Файловые сервисы
-│       ├── stocksService.js        # Стоковые сервисы
-│   └── index.js                    # Страница продукта
+├── components/                    # Папка с компонентами
+│   ├── filter/                    # Фильтр
+│       └── index.js               # Фильтр
+│   ├── product/                   # Продукт
+│       └── index.js               # Продукт
+│   └── product-card/              # Страница продукта
+│       └── index.js               # Страница продукта
 │
-├── calculator.html                 # Главная страница (список карточек с фильтрацией)
-├── script.js                       # Оптимизированная логика циклического слайдера
-├── main.js                         # Точка входа
-├── calculator.css                  # Единая каскадная таблица стилей (Flexbox сетка)
-├── .gitignore                      # Файл исключений системного мусора
-└── README.md                       # Документация и отчетность
+├── pages/                         # Папка страниц
+│   ├── main/                      # Главная страница
+│       └── index.js               # Главная страница
+│   ├── product/                   # Страница продукта
+│       └── index.js               # Страница продукта
+│   └── form/                      # Добавление карточки
+│       └── index.js               # Добавление карточки
+│
+├── modules/                       # Папка модулей
+│   ├── ajax.js                    # Аякс
+│   └── stockUrls.js               # Стоковые ссылки
+│
+├── calculator.html                # Главная страница (список карточек с фильтрацией)
+├── script.js                      # Оптимизированная логика циклического слайдера
+├── main.js                        # Точка входа
+├── calculator.css                 # Единая каскадная таблица стилей (Flexbox сетка)
+├── .gitignore                     # Файл исключений системного мусора
+└── README.md                      # Документация и отчетность
 ```
 
 ## 3. Архитектура и ключевой код интеграции
 
-### 3.1 Реализация обертки над XMLHttpRequest
+### 3.1 Реализация ajax
 
 ```
-const express = require('express');
-const path = require('path');
-const stocksRouter = require('./routes/stocks');
-const stocksService = require('./services/stocksService');
+class Ajax {
+    get(url, callback) {
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', url);
+        xhr.send();
+        xhr.onreadystatechange = () => {
+            if (xhr.readyState === 4) this._handleResponse(xhr, callback);
+        };
+    }
 
-const app = express();
-const PORT = 3000;
+    post(url, data, callback) {
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', url);
+        xhr.setRequestHeader('Content-Type', 'application/json');
+        xhr.send(JSON.stringify(data));
+        xhr.onreadystatechange = () => {
+            if (xhr.readyState === 4) this._handleResponse(xhr, callback);
+        };
+    }
 
-const DATA_FILE_PATH = path.join(__dirname, 'data/stocks.json');
-stocksService.init(DATA_FILE_PATH);
+    patch(url, data, callback) {
+        const xhr = new XMLHttpRequest();
+        xhr.open('PATCH', url);
+        xhr.setRequestHeader('Content-Type', 'application/json');
+        xhr.send(JSON.stringify(data));
+        xhr.onreadystatechange = () => {
+            if (xhr.readyState === 4) this._handleResponse(xhr, callback);
+        };
+    }
 
-app.use(express.json());
+    delete(url, callback) {
+        const xhr = new XMLHttpRequest();
+        xhr.open('DELETE', url);
+        xhr.send();
+        xhr.onreadystatechange = () => {
+            if (xhr.readyState === 4) this._handleResponse(xhr, callback);
+        };
+    }
 
-app.use((req, res, next) => {
-    console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
-    next();
-});
+    _handleResponse(xhr, callback) {
+        try {
+            const data = xhr.responseText ? JSON.parse(xhr.responseText) : null;
+            callback(data, xhr.status);
+        } catch (e) {
+            console.error('Ошибка парсинга JSON:', e);
+            callback(null, xhr.status);
+        }
+    }
+}
 
-app.use('/stocks', stocksRouter);
-
-app.use((req, res) => {
-    res.status(404).json({ error: 'Маршрут не найден' });
-});
-
-app.use((err, req, res, next) => {
-    console.error(err);
-    res.status(500).json({ error: 'Внутренняя ошибка сервера' });
-});
-
-app.listen(PORT, () => {
-    console.log(`Сервер запущен по адресу http://localhost:${PORT}`);
-});
+export const ajax = new Ajax();
 ```
 
-## 4. Скриншоты работы программы
-
-
-## 5. Заключение
+## 4. Заключение
 
 В ходе выполнения лабораторной работы №5 были успешно изучены механизмы построения распределенной клиент-серверной архитектуры веб-приложений.
 На практике освоены методы асинхронного выполнения GET-запросов средствами XMLHttpRequest с оберткой операций в промисы, что позволило реализовать отзывчивый «живой» поиск без перезагрузки страниц интерфейса. Изучены и практически устранены конфликты политик безопасности браузера Same-Origin Policy путем явного конфигурирования CORS заголовков на стороне Node.js веб-сервиса, что обеспечило стабильный и безопасный сквозной обмен данными в гетерогенной среде локальных портов.
