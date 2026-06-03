@@ -2,7 +2,7 @@
 
 ## 1. Цель и задачи
 
-Цель работы: Получение практических навыков проектирования статических пользовательских веб-интерфейсов, изучение семантической структуры документов HTML5, принципов каскадных таблиц стилей CSS3, а также адаптация элементов интерфейса под уникальную военно-историческую стилистику веб-ресурса.
+Цель работы: Получение практических навыков проектирования статических пользовательских веб-интерфейсов, изучение семантической структуры документов HTML5, принципов каскадных таблиц стилей CSS3, а также адаптация элементов интерфейса под уникальную стилистику веб-ресурса для семпловых видео.
 
 Задачи проекта (в соответствии с заданием и вариантом №20):
 
@@ -29,6 +29,7 @@ PSA/
 
 ### 3.1 Семантическая HTML-разметка
 
+```
 <!DOCTYPE html>
 <html>
 
@@ -115,3 +116,225 @@ PSA/
   </div>
 </body>
 </html>
+```
+
+### 3.2 Стилизация интерфейса в стиле веб-ресурса для семпловых видео
+
+```
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width:240px;
+  flex-shrink: 0;
+  background: white;
+}
+
+.header {
+  height: 123px;
+  background-color: none;
+}
+
+.logo-btn {
+  margin-left: 10px;
+  margin-top: 11px;
+  height: 42px;
+  width: 208px;
+  border: none;
+  background:none;
+  text-align: left;
+  padding-left: 34px;
+  font-size:x-large;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.search-btn {
+  margin-left: 10px;
+  margin-top: 17px;
+  height: 40px;
+  width: 208px;
+  border: none;
+  border-radius: 45px;
+  background-color: #f2f2f2;
+  padding-left: 26px;
+  text-align: left;
+  font-size: 14px;
+  color:rgb(173, 159, 173);
+  cursor: pointer;
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: black;
+  font-size: 16px;
+  pointer-events: none;
+}
+
+.side-btn {
+  margin-left: 11px;
+  margin-bottom: 4px;
+  height: 40px;
+  width: 208px;
+  padding-left: 45px;
+  border: none;
+  border-radius: 5px;
+  background-color: unset;
+  font-size:medium;
+  font-family: Arial, Tahoma, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+}
+
+.side-icon {
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.side-btn:hover {
+  background-color: #f2f2f2;
+}
+
+.side-btn:active {
+  color:#ff3b5c;
+}
+
+.side-btn.active {
+  color:#ff3b5c;
+}
+
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-bar {
+  height: 82px;
+  background: none;
+}
+
+.top-bar-btn {
+  margin-left: 20px;
+  margin-top: 21px;
+  height: 36px;
+  width:max-content;
+  border: none;
+  border-radius: 35px;
+  background: none;
+  color: #6d6d6d;
+  font-size: small;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.top-bar-btn:hover {
+  background-color: #f2f2f2;
+}
+
+.top-bar-btn:active {
+  color: black;
+  background-color: #f2f2f2;
+  filter: brightness(90%);
+}
+
+.text {
+  margin-top: 150px;
+  margin-left: 250px;
+  font-size: x-large;
+  font-weight: 800;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.calc-window {
+  margin-left: 400px;
+  margin-top: 100px;
+  width: 230px;
+  height: 380px;
+  border-radius: 15px;
+  background: white;
+}
+
+.my-btn:hover {
+  background: darkgray;
+}
+
+.my-btn:active {
+  filter: brightness(130%);
+}
+
+.my-btn.primary {
+  margin-right: 0px;
+  background: #fe2c55;
+  color: white;
+}
+
+.my-btn.secondary {
+  background: #f09f9f;
+}
+
+.my-btn.execute {
+  width: 110px;
+  border-radius: 34px;
+}
+
+.result {
+  width: 220px;
+  height: 50px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  padding-right: 10px;
+  background: #fe2c55;
+  text-align: right;
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.my-btn {
+  margin-right: 5px;
+  margin-top: 5px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: rgb(248, 229, 229);
+  color: black;
+  font-size: 1.5rem;
+  font-family: Arial, Helvetica, sans-serif;
+  cursor: pointer;
+  user-select: none;
+}
+```
+
+## 4. Скриншоты работы программы
+
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/20b86115-88f9-4926-9830-3ffb63b2cb72" />
+
+<img width="1919" height="1071" alt="image" src="https://github.com/user-attachments/assets/f855fc35-deed-4749-a769-1cd5d276ca0e" />
+
+## 5. Заключение
+
+В ходе выполнения лабораторной работы №1 были успешно освоены базовые стандарты разметки HTML5 и каскадных таблиц стилей CSS3.
+
+На практике отработаны механизмы создания блочной структуры документов с использованием тегов контейнеров, списков, элементов форм и кнопок. Использование селекторов идентификаторов, тегов и классов позволило гибко связать HTML-верстку с CSS-правилами. Были освоены технологии кастомизации псевдоклассов (:hover, :active), настройки шрифтовых семейств, внутренних отступов (padding) и внешних полей (margin). Разработанный интерфейс калькулятора полностью адаптирован под ограничения уникального графического стиля исторического ресурса и успешно протестирован в современных браузерах.
