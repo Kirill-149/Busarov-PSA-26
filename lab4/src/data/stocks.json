@@ -1,13 +1,19 @@
 [
   {
+    "id": 1,
+    "src": "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=400&h=600&fit=crop",
+    "title": "Акция 1",
+    "text": "Такой акции вы еще не видели 1"
+  },
+  {
     "id": 2,
-    "src": "https://i.pinimg.com/originals/c9/ea/65/c9ea654eb3a7398b1f702c758c1c4206.jpg",
+    "src": "https://images.unsplash.com/photo-1596742578443-7682ef5251cd?w=400&h=600&fit=crop",
     "title": "Акция 2",
     "text": "Такой акции вы еще не видели 2"
   },
   {
     "id": 3,
-    "src": "https://i.pinimg.com/originals/c9/ea/65/c9ea654eb3a7398b1f702c758c1c4206.jpg",
+    "src": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=400&h=600&fit=crop",
     "title": "Акция 3",
     "text": "Такой акции вы еще не видели 3"
   }
